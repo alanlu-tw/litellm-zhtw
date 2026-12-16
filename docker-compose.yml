@@ -7,6 +7,10 @@ services:
     image: litellm-i18n:v1.106.4-${LITELLM_UI_LANG:-zh-TW}
     container_name: litellm
     restart: unless-stopped
+    networks:
+      - default
+      - dokploy-network
+      - ai-shared
     ports:
       - "4000:4000"
     env_file: .env
@@ -81,3 +85,10 @@ services:
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  dokploy-network:
+    external: true
+  ai-shared:
+    external: true
+    name: ai-shared
